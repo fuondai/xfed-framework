@@ -1,25 +1,22 @@
-from pathlib import Path
 import json
 
-from xfedagent.config import load_config
 from xfedagent.runner import ExperimentRunner
 
 
-def test_runner_produces_artifacts(tmp_path) -> None:
-    cfg = load_config(Path("configs") / "smoke.json")
+def test_runner_produces_artifacts(tmp_path, synthetic_config) -> None:
+    cfg = synthetic_config
     object.__setattr__(cfg.output, "directory", str(tmp_path))
     summary = ExperimentRunner(cfg).run()
     run_dir = tmp_path / summary["run_name"]
     assert (run_dir / "summary.json").exists()
     assert (run_dir / "rounds.csv").exists()
-    assert summary["readiness"]["smoke_passed"] is True
     with (run_dir / "summary.json").open("r", encoding="utf-8") as handle:
         written = json.load(handle)
     assert written["config_digest"] == summary["config_digest"]
 
 
-def test_summary_reports_full_framework(tmp_path) -> None:
-    cfg = load_config(Path("configs") / "smoke.json")
+def test_summary_reports_full_framework(tmp_path, synthetic_config) -> None:
+    cfg = synthetic_config
     object.__setattr__(cfg.output, "directory", str(tmp_path))
     summary = ExperimentRunner(cfg).run()
 
@@ -38,8 +35,8 @@ def test_summary_reports_full_framework(tmp_path) -> None:
     assert summary["energy_wh"]["mean"] >= 0.0
 
 
-def test_rounds_csv_carries_commitments(tmp_path) -> None:
-    cfg = load_config(Path("configs") / "smoke.json")
+def test_rounds_csv_carries_commitments(tmp_path, synthetic_config) -> None:
+    cfg = synthetic_config
     object.__setattr__(cfg.output, "directory", str(tmp_path))
     summary = ExperimentRunner(cfg).run()
     run_dir = tmp_path / summary["run_name"]
@@ -48,8 +45,8 @@ def test_rounds_csv_carries_commitments(tmp_path) -> None:
     assert "input_binding_hash" in header
 
 
-def test_save_round_models_flag(tmp_path) -> None:
-    cfg = load_config(Path("configs") / "smoke.json")
+def test_save_round_models_flag(tmp_path, synthetic_config) -> None:
+    cfg = synthetic_config
     object.__setattr__(cfg.output, "directory", str(tmp_path))
     object.__setattr__(cfg.output, "save_round_models", True)
     summary = ExperimentRunner(cfg).run()

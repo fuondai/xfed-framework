@@ -16,13 +16,7 @@ from .metrics import summarize
 from .model import TorchModel, aggregate_states, state_to_vector
 from .pov import SoftwarePoVBackend, ValidationRotator
 from .relay import CrossChainRelaySimulator
-from .results import (
-    prepare_run_dir,
-    save_round_model,
-    write_json,
-    write_readiness_report,
-    write_rounds_csv,
-)
+from .results import prepare_run_dir, save_round_model, write_json, write_rounds_csv
 
 
 class ExperimentRunner:
@@ -188,11 +182,6 @@ class ExperimentRunner:
                 "replays_detected": 0,
             },
             "final_reputations": {str(k): v for k, v in sorted(reputations.items())},
-            "readiness": {
-                "smoke_passed": bool(round_rows and accepted_updates > 0 and final_metrics.auc_roc >= 0.50),
-                "q1_numbers_available": False,
-                "full_cloud_required": True,
-            },
         }
         self._write_outputs(summary, round_rows, self.cfg.to_dict())
         return summary
@@ -215,7 +204,6 @@ class ExperimentRunner:
         write_json(run_dir / "config.json", config)
         write_json(run_dir / "summary.json", summary)
         write_rounds_csv(run_dir / "rounds.csv", rounds)
-        write_readiness_report(run_dir / "readiness_report.md", summary)
 
     @staticmethod
     def _seed_everything(seed: int) -> None:

@@ -39,38 +39,3 @@ def write_rounds_csv(path: str | Path, rows: list[dict[str, Any]]) -> None:
         writer.writeheader()
         writer.writerows(rows)
 
-
-def write_readiness_report(path: str | Path, summary: dict[str, Any]) -> None:
-    lines = [
-        f"# XFedAgent Run Readiness Report",
-        "",
-        f"Run: `{summary['run_name']}`",
-        f"Configuration digest: `{summary['config_digest']}`",
-        "",
-        "## Smoke Evidence",
-        "",
-        f"- Final accuracy: {summary['final_metrics']['accuracy']:.4f}",
-        f"- Final AUC-ROC: {summary['final_metrics']['auc_roc']:.4f}",
-        f"- Accepted updates: {summary['accepted_updates']}",
-        f"- Rejected updates: {summary['rejected_updates']}",
-        f"- Malicious rejection rate: {summary['malicious_rejection_rate']:.4f}",
-        f"- Honest false-reject rate: {summary['honest_false_reject_rate']:.4f}",
-        f"- Mean modeled proof seconds: {summary['modeled_proof_seconds']['mean']:.4f}",
-        f"- Mean modeled energy Wh per accepted update: {summary['energy_wh']['mean']:.6f}",
-        "",
-        "## Q1 Readiness Assessment",
-        "",
-    ]
-    if summary["readiness"]["smoke_passed"]:
-        lines.append("The framework passes the local smoke run and produces reproducible round-level artifacts.")
-    else:
-        lines.append("The framework did not pass the local smoke run. Inspect `summary.json` before any cloud run.")
-    lines.extend(
-        [
-            "",
-            "The local smoke run is not Q1 evidence by itself. It validates the execution path, deterministic configuration, PoV admission semantics, reputation updates, relay accounting, and artifact export. Full Q1 evidence requires the full configuration on cloud hardware with the real MIMIC-III preprocessing pipeline, Circom/SnarkJS proof generation, Hardhat/IPFS services, repeated seeds, and statistical reporting.",
-            "",
-        ]
-    )
-    Path(path).write_text("\n".join(lines), encoding="utf-8")
-

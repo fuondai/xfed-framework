@@ -8,10 +8,10 @@ from xfedagent.energy import estimate_energy
 from xfedagent.config import EnergyConfig
 
 
-def test_smoke_config_loads() -> None:
-    cfg = load_config(Path("configs") / "smoke.json")
-    assert cfg.name == "smoke"
-    assert cfg.data.clients == 4
+def test_full_config_loads() -> None:
+    cfg = load_config(Path("configs") / "full.json")
+    assert cfg.name == "full-mimic-cloud"
+    assert cfg.data.clients == 10
     assert cfg.pov.validation_size <= cfg.data.validation_pool_size
 
 
