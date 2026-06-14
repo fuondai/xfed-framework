@@ -29,7 +29,7 @@ class TimeSeriesCNN(nn.Module):
             )
             in_channels = out_channels
         self.encoder = nn.Sequential(*layers)
-        self.head = nn.Sequential(nn.AdaptiveAvgPool1d(1), nn.Flatten(), nn.Linear(in_channels, 128), nn.ReLU(), nn.Linear(128, 2))
+        self.head = nn.Sequential(nn.AdaptiveAvgPool1d(1), nn.Flatten(), nn.Linear(in_channels, 32), nn.ReLU(), nn.Linear(32, 2))
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         x = x.transpose(1, 2)

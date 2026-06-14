@@ -75,4 +75,8 @@ template BinaryLinearPoV(samples, features, bitWidth) {
     accepted <== 1 - threshold.out;
 }
 
-component main = BinaryLinearPoV(32, 17, 32);
+// Reference PoV circuit over the 100-sample committed validation subset
+// (|D_val| = 100, 17 features). The compact edge model is committed in full via
+// a single Poseidon sponge over its quantised weight vector (see modelHash),
+// matching the description in Section IV-B.
+component main = BinaryLinearPoV(100, 17, 32);
